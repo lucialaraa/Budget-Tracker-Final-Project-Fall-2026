@@ -1,0 +1,56 @@
+Test Evidence – Personal Budget Tracker
+
+Purpose:
+The purpose of testing was to make sure the Personal Budget Tracker works correctly with different types of user input, including valid and invalid entries.
+
+Test Cases
+Test 1: Valid Monthly Income
+- Input: 2500
+- Expected Result: The program accepts the income and displays the menu.
+- Actual Result: The program accepted the income and displayed the menu. 
+- Status: Pass
+
+Test 2: Negative Monthly Income
+- Input: -900
+- Expected Result: The program displays "Income cannot be negative. Try again."
+- Actual Result: The program displayed "Income cannot be negative. Try again."
+- Status: Pass
+
+Test 3: Adding an Expense
+- Input:
+Description: Rent; 
+Amount: 900
+- Expected Result: The program adds the expense and displays "Expense added successfully!"
+- Actual Result: The program added the expense and displayed "Expense added successfully!"
+- Status: Pass
+
+Test 4: Zero Expense Amount
+- Input 0
+- Expected Result: The program displays "Expense must be greater than zero."
+- Actual Result: The program displayed "Expense must be greater than zero."
+- Status: Pass
+
+Test 5: Invalid Menu Selection
+- Input: 5
+- Expected Result: The program displays "Invalid choice. Please choose 1-4."
+- Actual Result: The program displayed "Invalid choice. Please choose 1-4."
+- Status: Pass
+
+Test 6: Letters Instead of a Number
+- Input: eee when asked for monthly income
+- Expected Result: The program displays "Please enter a valid number."
+- Actual Result: The program displayed "Please enter a valid number."
+- Status: Pass
+
+Test 7: Budget Summary Calculation
+- Input:
+Income: $2,500; 
+Rent: $900; 
+Groceries: $250
+- Expected Result: 
+Total expenses: $1,150; 
+Money remaining: $1,350.
+- Actual Result: 
+Total expenses: $1,150; 
+Money remaining: $1,350.
+- Status: Pass
