@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Budget Tracker</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f2f4f7;
+
+            margin: 0;
+
+            padding: 30px;
+
+        }
+
+        .container {
+
+            max-width: 550px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #263b57;
+
+        }
+
+        input, button {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin: 8px 0;
+
+            box-sizing: border-box;
+
+        }
+
+        button {
+
+            background: #263b57;
+
+            color: white;
+
+            border: none;
+
+            cursor: pointer;
+
+            border-radius: 5px;
+
+        }
+
+        .summary {
+
+            background: #edf2f7;
+
+            padding: 12px;
+
+            margin-top: 15px;
+
+            border-radius: 8px;
+
+        }
+
+        li {
+
+            padding: 8px;
+
+        }
+
+        #warning {
+
+            color: red;
+
+            font-weight: bold;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Personal Budget Tracker</h1>
+
+    <h3>Enter Your Income</h3>
+
+    <input type="number" id="income" placeholder="Monthly income">
+
+    <button onclick="setIncome()">Set Income</button>
+
+    <h3>Add an Expense</h3>
+
+    <input type="text" id="expenseName"
+
+           placeholder="Expense name">
+
+    <input type="number" id="expenseAmount"
+
+           placeholder="Expense amount">
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <h3>My Expenses</h3>
+
+    <ul id="expenseList"></ul>
+
+    <div class="summary">
+
+        <p>Total Expenses: $<span id="total">0.00</span></p>
+
+        <p>Remaining Balance: $<span id="balance">0.00</span></p>
+
+        <p id="warning"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+    let income = 0;
+
+    let totalExpenses = 0;
+
+    function setIncome() {
+
+        income = Number(document.getElementById("income").value);
+
+        if (income <= 0) {
+
+            alert("Please enter a valid income.");
+
+            return;
+
+        }
+
+        updateSummary();
+
+    }
+
+    function addExpense() {
+
+        let name = document.getElementById("expenseName").value;
+
+        let amount = Number(document.getElementById("expenseAmount").value);
+
+        if (name.trim() === "" || amount <= 0) {
+
+            alert("Please enter a valid expense.");
+
+            return;
+
+        }
+
+        let item = document.createElement("li");
+
+        item.textContent = name + ": $" + amount.toFixed(2);
+
+        document.getElementById("expenseList").appendChild(item);
+
+        totalExpenses += amount;
+
+        document.getElementById("expenseName").value = "";
+
+        document.getElementById("expenseAmount").value = "";
+
+        updateSummary();
+
+    }
+
+    function updateSummary() {
+
+        let balance = income - totalExpenses;
+
+        document.getElementById("total").textContent =
+
+            totalExpenses.toFixed(2);
+
+        document.getElementById("balance").textContent =
+
+            balance.toFixed(2);
+
+        if (balance < 0) {
+
+            document.getElementById("warning").textContent =
+
+                "Warning: You are over budget!";
+
+        } else {
+
+            document.getElementById("warning").textContent = "";
